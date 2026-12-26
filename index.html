@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <title>Rohan Ghosh</title>
+      <link rel="shortcut icon" href="assets/t.png" type="image/x-icon">
     <style>
         body {
             font-family: 'Arial', sans-serif;
@@ -49,6 +50,54 @@
             font-weight: bold;
             color: #f39c12;
             z-index: 1;
+        }
+        .live-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 2;
+            padding: 11px 16px;
+            border: 1px solid rgba(112, 183, 220, 0.22);
+            border-radius: 999px;
+            background: rgba(5, 18, 42, 0.62);
+            backdrop-filter: blur(10px) saturate(125%);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            white-space: nowrap;
+        
+        }
+        .live-date {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #e8e8e8;
+            font-size: 0.82rem;
+        }
+        .live-time {
+            color: #12e0f3;
+            font-size: 1.15rem;
+            font-weight: bold;
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 0 10px rgba(243, 156, 18, 0.55);
+        }
+        .live-separator {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: #87cde5;
+            box-shadow: 0 0 8px #87cde5;
+        }
+        @keyframes liveGlow {
+            0%, 100% {
+                border-color: rgba(135, 205, 229, 0.25);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35), 0 0 12px rgba(135, 205, 229, 0.1);
+            }
+            50% {
+                border-color: rgba(243, 156, 18, 0.65);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35), 0 0 22px rgba(243, 156, 18, 0.22);
+            }
         }
         h1 {
             font-size: 4rem;
@@ -130,6 +179,18 @@
             .portfolio-title {
                 font-size: 1rem;
             }
+            .live-info {
+                gap: 8px;
+                padding: 8px 10px;
+            }
+            .live-date {
+                font-size: 0.68rem;
+                gap: 5px;
+            }
+            .live-time,
+            .live-date {
+                font-size: 0.95rem;
+            }
         }
     </style>
 </head>
@@ -144,8 +205,14 @@
     </div>
     <!-- Audio Welcome -->
     <audio id="welcomeAudio" src="assets/Welcome to the portfolio 1.mp3" type="audio/mp3"></audio>
-    <!-- Portfolio Title -->
-    <div class="portfolio-title">My Portfolio</div>
+    <!-- Live Date and Time -->
+    <div class="live-info" aria-label="Live date and time">
+        <div class="live-date">
+            <span id="currentDate">Loading date...</span>
+            <span class="live-separator"></span>
+            <span class="live-time" id="currentTime">--:--:--</span>
+        </div>
+    </div>
     <div class="container">
         <h1>I am Rohan Ghosh</h1>
         <p class="designation"><span class="text-slider"></span></p>
@@ -184,6 +251,23 @@
             setTimeout(type, isDeleting ? deletingSpeed : typingSpeed);
         }
         type();
+        function updateLiveTime() {
+            const now = new Date();
+            document.getElementById("currentDate").textContent =
+                now.toLocaleDateString(undefined, {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric"
+                });
+            document.getElementById("currentTime").textContent =
+                now.toLocaleTimeString(undefined, {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit"
+                });
+        }
+        updateLiveTime();
+        setInterval(updateLiveTime, 1000);
         // Play audio when the "Explore Now" button is clicked
         const exploreButton = document.getElementById('exploreButton');
         exploreButton.addEventListener('click', function (event) {
