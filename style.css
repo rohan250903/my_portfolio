@@ -966,6 +966,7 @@ main {
   line-height: 1.3;
   transition: var(--transition-1);
 }
+
 .blog-post-item>a:hover .blog-item-title {
   color: var(--orange-yellow-crayola);
 }
@@ -1472,6 +1473,9 @@ textarea.form-input::-webkit-resizer {
     position: relative;
     width: max-content;
     margin: auto;
+  }
+  .main-content > article {
+    padding-top: 85px;
   }
   /**
      * NAVBAR
