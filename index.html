@@ -23,6 +23,9 @@
             padding: 20px;
             position: relative;
             z-index: 1;
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
         }
         /* Background image with overlay */
         body::before {
@@ -54,11 +57,15 @@
         .live-info {
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 16px;
             position: fixed;
             top: 10px;
             right: 10px;
             z-index: 2;
+            width: max-content;
+            max-width: calc(100vw - 20px);
+            box-sizing: border-box;
             padding: 11px 16px;
             border: 1px solid rgba(112, 183, 220, 0.22);
             border-radius: 999px;
@@ -108,10 +115,8 @@
             color: #ffffff;
             text-shadow: 0 0 15px rgba(243, 156, 18, 0.35);
             overflow: hidden;
-            border-right: 2px solid #fff;
             white-space: nowrap;
             margin-bottom: 80px;
-            animation: blink 0.7s step-end infinite alternate;
         }
         .explore-button {
             display: inline-block;
@@ -141,17 +146,17 @@
             right: 10px;
             font-size: 1rem;
             z-index: 2;
+            max-width: calc(100vw - 20px);
+            box-sizing: border-box;
+            gap: 10px;
             background-color: rgba(0, 0, 0, 0.5);
             padding: 10px;
             border-radius: 8px;
         }
         .visitor-counter img {
             display: block;
-        }
-        @keyframes blink {
-            50% {
-                border-color: transparent;
-            }
+            max-width: 100%;
+            height: auto;
         }
         @media (max-width: 768px) {
             h1 {
@@ -159,6 +164,9 @@
             }
             .designation {
                 font-size: 1.5rem;
+                white-space: normal;
+                height: 3.6em;
+                line-height: 1.2;
             }
             .explore-button {
                 font-size: 0.9rem;
@@ -171,6 +179,8 @@
             }
             .designation {
                 font-size: 1rem;
+                height: 6em;
+                margin-bottom: 48px;
             }
             .explore-button {
                 font-size: 0.8rem;
@@ -184,12 +194,17 @@
                 padding: 8px 10px;
             }
             .live-date {
-                font-size: 0.68rem;
                 gap: 5px;
             }
-            .live-time,
             .live-date {
-                font-size: 0.95rem;
+                font-size: 0.75rem;
+            }
+            .live-time {
+                font-size: 0.9rem;
+            }
+            .visitor-counter {
+                font-size: 0.85rem;
+                gap: 8px;
             }
         }
     </style>
@@ -197,7 +212,7 @@
 <body>
     <!-- Visitor Counter -->
     <div class="visitor-counter">
-        <span style="margin-right: 10px;">Number of Visitors:</span>
+        <span>Number of Visitors:</span>
         <a href="https://www.hitwebcounter.com" target="_blank">
             <img src="https://hitwebcounter.com/counter/counter.php?page=17022916&style=0005&nbdigits=5&type=page&initCount=0"
                 title="Counter Widget" alt="Visit counter For Websites" border="0" />

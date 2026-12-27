@@ -1109,8 +1109,28 @@ As he begins the next stage of his career, I am confident that his dedication an
   <script src="script.js"></script>
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-  <elevenlabs-convai agent-id="agent_3301kdb5766vep4r0s5wc71w3m5r"></elevenlabs-convai>
+  <div class="mobile-assistant" data-mobile-assistant>
+    <button class="mobile-assistant-toggle" type="button" aria-label="Open call assistant" aria-expanded="false">
+      <ion-icon name="call-outline"></ion-icon>
+    </button>
+    <elevenlabs-convai agent-id="agent_3301kdb5766vep4r0s5wc71w3m5r"></elevenlabs-convai>
+  </div>
   <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+  <script>
+    const mobileAssistant = document.querySelector("[data-mobile-assistant]");
+    const mobileAssistantToggle = mobileAssistant.querySelector(".mobile-assistant-toggle");
+    const mobileAssistantIcon = mobileAssistantToggle.querySelector("ion-icon");
+
+    mobileAssistantToggle.addEventListener("click", () => {
+      const isOpen = mobileAssistant.classList.toggle("is-open");
+      mobileAssistantToggle.setAttribute("aria-expanded", String(isOpen));
+      mobileAssistantToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close call assistant" : "Open call assistant"
+      );
+      mobileAssistantIcon.setAttribute("name", isOpen ? "close-outline" : "call-outline");
+    });
+  </script>
 </body>
 
 </html>

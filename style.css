@@ -618,6 +618,64 @@ main {
   font-weight: var(--fw-300);
   line-height: 1.6;
 }
+.mobile-assistant-toggle {
+  display: none;
+}
+@media (max-width: 579px) {
+  .navbar-list {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .navbar-list::-webkit-scrollbar {
+    display: none;
+  }
+  .navbar-item {
+    flex: 0 0 auto;
+  }
+  .navbar-link {
+    padding-inline: 4px;
+  }
+  .modal-container {
+    align-items: flex-start;
+    padding: 12px 12px 160px;
+  }
+  .testimonials-modal {
+    width: 100%;
+    margin: 0;
+  }
+  .mobile-assistant-toggle {
+    position: fixed;
+    right: 16px;
+    bottom: 72px;
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    color: var(--white-1);
+    background: #4db6b2;
+    box-shadow: var(--shadow-2);
+    cursor: pointer;
+  }
+  .mobile-assistant-toggle ion-icon {
+    font-size: 22px;
+  }
+  elevenlabs-convai {
+    position: fixed !important;
+    bottom: 120px !important;
+    z-index: 6 !important;
+    display: none !important;
+  }
+  .mobile-assistant.is-open elevenlabs-convai {
+    display: block !important;
+  }
+}
 /**
    * #clients 
    */
